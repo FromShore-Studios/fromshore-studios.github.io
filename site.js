@@ -1,5 +1,5 @@
 /* ==== HIER ANPASSEN ==== */
-const EPIC_URL = "";   // Link zur Epic-Store-Seite; leer = "Coming soon"
+const EPIC_URL = "https://store.epicgames.com/p/a-cat-for-christmas-eve-f59e0a";   // Link zur Epic-Store-Seite; leer = "Coming soon"
 const EMAIL = "support@fromshorestudios.com";
 /* ======================= */
 const $ = (q, r = document) => [...r.querySelectorAll(q)];
