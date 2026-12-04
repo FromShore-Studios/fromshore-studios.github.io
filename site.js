@@ -1,9 +1,12 @@
 /* ==== HIER ANPASSEN ==== */
 const EPIC_URL = "https://store.epicgames.com/p/a-cat-for-christmas-eve-f59e0a";   // Link zur Epic-Store-Seite; leer = "Coming soon"
 const EMAIL = "support@fromshorestudios.com";
+const DEAL_END = new Date("2026-12-14T08:00:00+01:00");   // Einfuehrungsangebot -20 %: der Hinweis verschwindet danach von selbst
 /* ======================= */
 const $ = (q, r = document) => [...r.querySelectorAll(q)];
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const L = (en, de) => document.documentElement.lang === "de" ? de : en;
+const onLang = [];                       // was nach einem Sprachwechsel neu beschriftet werden muss
 
 /* Sprache */
 function setLang(l) {
@@ -12,6 +15,7 @@ function setLang(l) {
   $("[data-alt-en]").forEach(e => e.alt = e.getAttribute("data-alt-" + l));
   $("[data-aria-en]").forEach(e => e.setAttribute("aria-label", e.getAttribute("data-aria-" + l)));
   $("[data-setlang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.setlang === l));
+  onLang.forEach(f => f());
 }
 let lang = navigator.language?.startsWith("de") ? "de" : "en";
 try { lang = localStorage.getItem("lang") || lang; } catch (e) {}
@@ -21,11 +25,8 @@ $("[data-setlang]").forEach(b => b.onclick = () => {
 });
 setLang(lang);
 
-$("[data-epic]").forEach(a => {
-  if (!EPIC_URL) return;
-  a.href = EPIC_URL; a.classList.add("live");
-  a.innerHTML = '<span data-l="en">Get it on the Epic Games Store</span><span data-l="de">Zum Epic Games Store</span>';
-});
+$("[data-epic]").forEach(a => { if (EPIC_URL) { a.href = EPIC_URL; a.target = "_blank"; a.rel = "noopener"; } });
+if (Date.now() < DEAL_END) $("[data-deal]").forEach(e => e.hidden = false);
 $("[data-mail]").forEach(a => { a.href = "mailto:" + EMAIL; a.textContent = EMAIL; });
 
 /* Augen folgen dem Mauszeiger */
@@ -83,6 +84,82 @@ if (cal) {
     } else b.onclick = () => { b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); };
     cal.append(b);
   }
+  /* im Dezember: das Tuerchen von heute hervorheben */
+  const now = new Date(), today = document.getElementById("today");
+  if (today && now.getMonth() === 11 && now.getDate() <= 24) {
+    const n = now.getDate();
+    today.hidden = false;
+    today.innerHTML = `<span data-l="en">Today is December ${n}: door ${n} opens in the game.</span><span data-l="de" lang="de">Heute ist der ${n}. Dezember: Im Spiel öffnet sich Türchen ${n}.</span>`;
+    $(".door", cal).filter(b => b.getAttribute("aria-label") === "" + n).forEach(b => b.classList.add("now"));
+  }
+}
+
+/* Spielchen: Falter fangen (drei gewoehnliche; der Rest bleibt ein Geheimnis des Spiels) */
+const T = window.TOYS || { yarn: [], fly: [] };
+const sky = document.getElementById("sky"), album = document.getElementById("album"), flies = [];
+if (sky && album && T.fly.length) {
+  const SC = 5, slots = [], note = document.getElementById("album-say");
+  let caught = 0;
+  const say = () => note.textContent = caught < T.fly.length
+    ? L(`${caught} of ${T.fly.length} caught here.`, `${caught} von ${T.fly.length} hier gefangen.`)
+    : L("All three! Over 20 more are waiting in the game.", "Alle drei! Über 20 weitere warten im Spiel.");
+  for (let i = 0; i < 8; i++) {
+    const s = document.createElement("div");
+    s.className = "slot"; s.innerHTML = '<span class="q">?</span><span>???</span>';
+    album.append(s); slots.push(s);
+  }
+  const frame = (c, o, k) => { const g = c.getContext("2d"); g.clearRect(0, 0, o.f.w, o.f.h); if (o.im.complete) g.drawImage(o.im, k * o.f.w, 0, o.f.w, o.f.h, 0, 0, o.f.w, o.f.h); };
+  T.fly.forEach((f, i) => {
+    const im = new Image(); im.src = "img/fly_" + f.key + ".png";
+    const b = document.createElement("button"), c = document.createElement("canvas");
+    b.type = "button"; b.className = "bf";
+    c.width = f.w; c.height = f.h; c.style.width = f.w * SC + "px";
+    b.append(c); sky.append(b);
+    const o = { f, im, c, b, ph: i * 2.1, sp: .5 + i * .14, out: false };
+    const place = t => {
+      const W = sky.clientWidth - f.w * SC, H = sky.clientHeight - 64 - f.h * SC, tt = t / 1000 * o.sp + o.ph;
+      b.style.transform = `translate(${Math.round(W * (.5 + .46 * Math.sin(tt * .9 + o.ph)))}px,${Math.round(12 + H * (.5 + .46 * Math.sin(tt * 1.7)))}px)`;
+    };
+    o.place = place; place(i * 900);
+    im.onload = () => frame(c, o, 0);
+    b.onclick = () => {
+      if (o.out) return;
+      o.out = true; b.style.opacity = 0; b.style.pointerEvents = "none";
+      const s = slots[i], pic = document.createElement("canvas"), name = document.createElement("span");
+      pic.width = f.w; pic.height = f.h; pic.style.width = f.w * 4 + "px"; frame(pic, o, 0);
+      name.dataset.en = f.en; name.dataset.de = f.de; name.textContent = L(f.en, f.de);
+      s.classList.add("got"); s.replaceChildren(pic, name);
+      caught++; say();
+    };
+    flies.push(o);
+  });
+  onLang.push(() => { say(); flies.forEach(o => o.b.setAttribute("aria-label", L("Catch: " + o.f.en, "Fangen: " + o.f.de))); });
+  onLang.at(-1)();
+}
+
+/* Spielchen: sechs Knaeuel anklicken, der Schal waechst Reihe fuer Reihe */
+const knitRows = document.getElementById("rows"), basket = document.getElementById("basket");
+if (knitRows && basket && T.yarn.length) {
+  const NEED = 6, done = [], count = document.getElementById("knit-count"), note = document.getElementById("knit-say"), undo = document.getElementById("knit-undo");
+  const upd = () => {
+    count.textContent = done.length < NEED ? L(`Scarf: ${done.length} of ${NEED}`, `Schal: ${done.length} von ${NEED}`) : L("Scarf: finished!", "Schal: fertig!");
+    note.textContent = done.length >= NEED ? L("In the game she puts it on right away.", "Im Spiel zieht sie ihn gleich an.") : "";
+    $("button", basket).forEach(b => { b.disabled = done.length >= NEED; b.title = L(b.dataset.nameEn, b.dataset.nameDe); b.setAttribute("aria-label", b.title); });
+    undo.disabled = !done.length;
+  };
+  T.yarn.forEach(y => {
+    const b = document.createElement("button");
+    b.type = "button"; b.dataset.nameEn = y.en; b.dataset.nameDe = y.de;
+    b.innerHTML = `<img src="img/yarn_${y.key}.png" alt="" width="16" height="16">`;
+    b.onclick = () => {
+      if (done.length >= NEED) return;
+      const im = new Image(); im.src = `img/knit_${y.key}.png`; im.alt = ""; im.width = y.w; im.height = y.h;
+      knitRows.append(im); done.push(im); upd();
+    };
+    basket.append(b);
+  });
+  undo.onclick = () => { const im = done.pop(); if (im) im.remove(); upd(); };
+  onLang.push(upd); upd();
 }
 
 /* Katze auf der Leiste */
@@ -107,6 +184,13 @@ function tick(t) {
       pet.parentNode.style.transform = `translateX(${Math.round(x / Z) * Z}px)`;
     }
     shows.forEach(([c, k]) => paint(c, k, t));
+    flies.forEach(o => {
+      if (o.out) return;
+      o.place(t);
+      const g = o.c.getContext("2d"), k = Math.floor(t / o.f.ms) % o.f.frames;
+      g.clearRect(0, 0, o.f.w, o.f.h);
+      if (o.im.complete) g.drawImage(o.im, k * o.f.w, 0, o.f.w, o.f.h, 0, 0, o.f.w, o.f.h);
+    });
   }
   requestAnimationFrame(tick);
 }

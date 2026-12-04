@@ -83,3 +83,79 @@ button.btn{border:0;cursor:pointer}
 .lang button{border-color:var(--edge);background:var(--deep);padding:6px 12px}
 .lang button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--brown)}
 @media(max-width:420px){.lang button{font-size:13px;padding:6px 8px}.brand{font-size:13px;gap:8px}.top{padding-inline:14px}}
+
+/* ---- Launch-Update Dezember 2026: Launch-Leiste, Store-Karte, Video, Sammeln, Stricken ---- */
+.wrap{position:relative}
+.launch{display:flex;gap:8px 14px;align-items:center;justify-content:center;flex-wrap:wrap;padding:9px 16px 11px;background:var(--gold);color:var(--brown);font:700 15px var(--mono);text-decoration:none;box-shadow:inset 0 -4px 0 var(--amber);position:relative;z-index:4}
+.launch b{text-transform:uppercase;letter-spacing:.06em}
+.launch .what{font-weight:400}
+.launch .chip,.store small{background:var(--brown);color:var(--gold);padding:2px 8px}
+.launch .go,.store .go{transition:transform .2s}
+.launch:hover .go,.store:hover .go{transform:translateX(5px)}
+.launch .star{animation:tw 1.6s steps(2) infinite}
+@keyframes tw{50%{opacity:.35}}
+.cta .pitch{flex:1 1 380px;min-width:0}
+.cta .pitch p{flex:none;max-width:58ch}
+.cta h1{margin:0 0 14px}
+.cta h1 img{image-rendering:pixelated;height:52px;width:auto;margin-left:-8px;max-width:100%;object-fit:contain;object-position:left}
+.store{display:flex;align-items:center;gap:18px;padding:14px 22px 18px 14px;background:var(--gold);color:var(--brown);text-decoration:none;font-family:var(--mono);box-shadow:inset 0 -6px 0 var(--amber),0 0 0 4px var(--brown),8px 8px 0 4px #04061a;transition:transform .12s,box-shadow .12s;max-width:100%}
+.store:hover{background:#fff0b8;transform:translate(2px,2px);box-shadow:inset 0 -6px 0 var(--amber),0 0 0 4px var(--brown),6px 6px 0 4px #04061a}
+.store .tile{flex:none;width:74px;padding:8px;background:#eeece6;box-shadow:0 0 0 3px var(--brown)}
+.store .tile img{width:100%;height:auto}
+.store .txt{display:grid;gap:2px;min-width:0}
+.store b{font-size:26px;line-height:1.1;text-transform:uppercase;letter-spacing:.05em}
+.store .txt>span{font-size:16px;font-weight:700}
+.store small{font:700 13px var(--mono);justify-self:start;margin-top:5px}
+.store .go{font-size:30px;font-weight:700;margin-left:auto;padding-left:6px}
+.store.small b{font-size:20px}.store.small .tile{width:56px}
+.again{margin:44px auto 0;max-width:none;display:flex;justify-content:center}
+.lead{font-size:20px;max-width:60ch}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:34px}
+.cards figure{margin:0;background:var(--deep);border:4px solid var(--edge);display:flex;flex-direction:column}
+.cards img{width:100%;height:auto;border-bottom:4px solid var(--edge)}
+.cards figcaption{padding:16px 18px 20px;font-size:16px;line-height:1.5}
+.cards figcaption b{display:block;font:700 20px var(--mono);color:var(--gold);margin-bottom:6px}
+.film{background:#04061a;border-block:4px solid var(--edge)}
+.screen{border:6px solid #1a2358;box-shadow:0 0 0 4px #04061a,0 0 0 8px var(--edge),0 26px 60px #0009;background:#000}
+.screen video{display:block;width:100%;height:auto}
+.collect{background:linear-gradient(var(--night),#141a4a)}
+.collect .two{align-items:start}
+.sky{position:relative;height:250px;overflow:hidden;border:4px solid var(--edge);background:linear-gradient(#11173f,#3a3272 60%,#8a6fae);cursor:crosshair}
+.sky::after{content:"";position:absolute;inset:auto 0 0;height:38px;background:linear-gradient(#cdd6f4,#eef2ff);border-top:3px solid #fff}
+.bf{position:absolute;left:0;top:0;padding:14px;margin:-14px;border:0;background:none;cursor:pointer;line-height:0;z-index:1;transition:opacity .4s}
+.bf canvas,.slot canvas{image-rendering:pixelated}
+.shot.under{margin-top:18px}
+.album{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.slot{aspect-ratio:1;display:grid;place-items:center;gap:4px;align-content:center;background:#0b1034;border:3px solid var(--edge);font:700 12px/1.2 var(--mono);color:var(--soft);text-align:center;padding:4px;min-width:0;overflow:hidden}
+.slot.got{border-color:var(--gold);color:var(--gold);background:#1a2358}
+.slot .q{font-size:22px;color:#4a5aa8}
+.knit{background:#3a1d2a radial-gradient(#ffffff1c 1.5px,transparent 2px) 0 0/40px 40px;border-block:4px solid #6d2f45}
+.knit .two{align-items:start}
+.loom{background:#0b1034;border:4px solid var(--edge);padding:18px 18px 12px}
+.needle{height:8px;background:linear-gradient(#f6e3a8,#c79a3c);box-shadow:0 0 0 3px var(--brown);width:min(100%,440px);margin:0 auto;border-radius:2px}
+.rows{display:flex;flex-direction:column;width:min(100%,416px);margin:0 auto;min-height:216px}
+.rows img{image-rendering:pixelated;width:100%;height:auto;animation:row .25s steps(4)}
+@keyframes row{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.count{font:700 15px var(--mono);color:var(--gold);margin:12px 0 0}
+.basket{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:14px;padding:12px;background:#2a160c;border:4px solid #b9803c;box-shadow:inset 0 0 0 3px #5a3418}
+.basket button{aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer;min-width:0}
+.basket img{image-rendering:pixelated;width:100%;height:auto;transition:transform .1s}
+.basket button:not(:disabled):hover img{transform:translateY(-4px)}
+.basket button:disabled{opacity:.35;cursor:default}
+.knit .row{margin-top:14px}.knit .row .hint{margin:0}
+.knit .shot{margin-top:10px}
+.shot.town{margin-top:44px}
+.today{font:700 16px var(--mono);color:var(--gold)}
+.door.now .leaf{box-shadow:inset 0 0 0 4px #fff;animation:tw 1.2s steps(2) infinite}
+.bar .tray{position:absolute;right:12px;bottom:24px;pointer-events:auto;font:700 13px var(--mono);color:var(--brown);background:var(--gold);padding:7px 12px 9px;text-decoration:none;box-shadow:inset 0 -3px 0 var(--amber),0 0 0 3px var(--brown)}
+.bar .tray:hover{background:#fff0b8}
+@media(max-width:720px){
+ .cards{grid-template-columns:minmax(0,1fr)}
+ .launch{font-size:14px}.launch .what{display:none}
+ .store{width:100%}.store b{font-size:21px}.store .txt>span{font-size:14px}
+ .basket{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .bar .tray{font-size:12px;padding:6px 9px 8px}
+}
+@media(prefers-reduced-motion:reduce){.launch .star,.door.now .leaf,.rows img{animation:none}.store,.launch .go,.store .go,.bf,.basket img{transition:none}}
+.grid img,.cards img{aspect-ratio:16/9;object-fit:cover}
+@media(max-width:720px){.launch .go{display:none}.knit .two>div:first-child{order:2}}
