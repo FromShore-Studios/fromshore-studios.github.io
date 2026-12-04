@@ -27,6 +27,18 @@ setLang(lang);
 
 $("[data-epic]").forEach(a => { if (EPIC_URL) { a.href = EPIC_URL; a.target = "_blank"; a.rel = "noopener"; } });
 if (Date.now() < DEAL_END) $("[data-deal]").forEach(e => e.hidden = false);
+/* Store-Link in der Taskleiste nur zeigen, wenn gerade kein grosser Store-Knopf im Bild ist (nie zwei auf einmal) */
+const tray = document.querySelector(".taskbar .tray"), cards = $(".store");
+if (tray && cards.length && "IntersectionObserver" in window) {
+  const seen = new Set();
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
+    tray.hidden = seen.size > 0 || scrollY < 200;
+  });
+  cards.forEach(c => io.observe(c));
+  addEventListener("scroll", () => tray.hidden = seen.size > 0 || scrollY < 200, { passive: true });
+  tray.hidden = true;
+}
 $("[data-mail]").forEach(a => { a.href = "mailto:" + EMAIL; a.textContent = EMAIL; });
 
 /* Augen folgen dem Mauszeiger */

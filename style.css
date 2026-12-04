@@ -206,3 +206,4 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:14px}
 }
 @media(max-width:420px){.lang button{font-size:12px;padding:6px 8px}.brand{font-size:12.5px;gap:8px}.top{padding-inline:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.launch .star,.door.now .leaf,.rows img,.sitcat,.shake{animation:none}.leaf,.store,.launch .go,.store .go,.bf,.basket img{transition:none}}
+.taskbar .tray[hidden]{display:none}
