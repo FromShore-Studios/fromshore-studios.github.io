@@ -50,6 +50,16 @@ $(".eye").forEach(c => {
   }, { passive: true });
 });
 
+/* Uhr in der Taskleiste (die Zeit des Besuchers, wie auf einem echten Desktop) */
+const clock = document.getElementById("clock");
+if (clock) {
+  const show = () => {
+    const d = new Date(), l = document.documentElement.lang === "de" ? "de-DE" : "en-GB";
+    clock.innerHTML = `<span>${d.toLocaleTimeString(l, { hour: "2-digit", minute: "2-digit" })}</span><span>${d.toLocaleDateString(l, { day: "2-digit", month: "2-digit", year: "numeric" })}</span>`;
+  };
+  show(); setInterval(show, 20000); onLang.push(show);
+}
+
 /* Sprites */
 const imgs = {};
 for (const k in (window.CAT || {})) { imgs[k] = new Image(); imgs[k].src = "img/cat_" + k + ".png"; }
